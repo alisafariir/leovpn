@@ -1,0 +1,9 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "vpn-client",
+  "outputfilename": "vpn-client",
+  "frontend:dir": "ui",
+  "assetdir": "ui",
+  "build:dir": "build",
+  "reloaddirs": "ui"
+}

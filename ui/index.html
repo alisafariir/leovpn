@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leovpn — Unleash Secure Freedom.</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <path d="M20 8c-2 0-4 2-4 5s2 5 4 5 4-2 4-5-2-5-4-5z" fill="currentColor"/>
+            <ellipse cx="14" cy="18" rx="2" ry="2.5" fill="currentColor"/>
+            <ellipse cx="26" cy="18" rx="2" ry="2.5" fill="currentColor"/>
+            <path d="M12 26c2 3 6 3 8 0M20 28v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-name">Leovpn</h1>
+          <p class="brand-tagline">Unleash Secure Freedom.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="theme-dropdown-wrap">
+          <button id="btnTheme" class="btn btn-icon" title="Theme" aria-label="Theme">
+            <svg class="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+          <div id="themeMenu" class="dropdown-menu hidden">
+            <button data-theme="system" class="dropdown-item">System</button>
+            <button data-theme="light" class="dropdown-item">Light</button>
+            <button data-theme="dark" class="dropdown-item">Dark</button>
+          </div>
+        </div>
+        <span id="adminWarning" class="admin-warning hidden">Run as Administrator</span>
+        <button id="btnAdmin" class="btn btn-sm btn-ghost hidden">Restart as Admin</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card connection-card">
+        <h2 class="card-title">Connection</h2>
+        <div class="form-row">
+          <label for="profileSelect">Profile</label>
+          <select id="profileSelect" class="input-select">
+            <option value="">Select profile</option>
+          </select>
+          <button id="btnImport" class="btn btn-secondary">Import .ovpn</button>
+          <button id="btnPing" class="btn btn-ghost btn-sm" title="Ping test">Ping</button>
+        </div>
+        <div class="form-row">
+          <label>Mode</label>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="mode" value="system" checked> System</label>
+            <label class="radio-label"><input type="radio" name="mode" value="proxy"> Proxy</label>
+          </div>
+        </div>
+        <div class="connect-row">
+          <div class="connect-buttons">
+            <button id="btnConnect" class="btn btn-connect" disabled>Connect</button>
+            <button id="btnDisconnect" class="btn btn-disconnect hidden">Disconnect</button>
+          </div>
+          <div id="statusIndicator" class="status-indicator status-disconnected">
+            <span class="status-dot"></span>
+            <span id="connectionStatus" class="status-text">Disconnected</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card stats-card">
+        <h2 class="card-title">Status</h2>
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-label">Public IP</span>
+            <span id="publicIP" class="stat-value">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Duration</span>
+            <span id="duration" class="stat-value">00:00:00</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Download</span>
+            <span id="speedDown" class="stat-value">0 KB/s</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Upload</span>
+            <span id="speedUp" class="stat-value">0 KB/s</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card options-card">
+        <h2 class="card-title">Options</h2>
+        <div class="options-grid">
+          <label class="toggle-row">
+            <span class="toggle-label">Kill Switch</span>
+            <input type="checkbox" id="killSwitch" class="toggle-input">
+            <span class="toggle-slider"></span>
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-label">Start with Windows</span>
+            <input type="checkbox" id="autoStart" class="toggle-input">
+            <span class="toggle-slider"></span>
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-label">Auto-connect to last profile</span>
+            <input type="checkbox" id="autoConnect" class="toggle-input">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card logs-card">
+        <h2 class="card-title">Logs</h2>
+        <div class="logs-toolbar">
+          <select id="logLevel" class="input-select input-select-sm">
+            <option value="">All</option>
+            <option value="DEBUG">DEBUG</option>
+            <option value="INFO">INFO</option>
+            <option value="WARN">WARN</option>
+            <option value="ERROR">ERROR</option>
+          </select>
+          <button id="btnExportLogs" class="btn btn-secondary btn-sm">Export</button>
+        </div>
+        <div id="logContainer" class="log-container"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

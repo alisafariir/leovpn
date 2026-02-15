@@ -1,0 +1,627 @@
+/* ==========================================================================
+   Leovpn — Brand & Theme System
+   ========================================================================== */
+
+:root {
+  /* Dark theme (default) */
+  --bg: #12121A;
+  --bg-secondary: #1A1A24;
+  --accent: #A47149;
+  --accent-hover: #C19A6B;
+  --success: #4CAF50;
+  --error: #E53935;
+  --text: #FFFFFF;
+  --text-secondary: #A0A0B0;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  --radius: 12px;
+  --transition: 200ms ease;
+  --font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --bg: #F5F5F7;
+  --bg-secondary: #FFFFFF;
+  --accent: #8B5E3C;
+  --accent-hover: #A47149;
+  --success: #4CAF50;
+  --error: #E53935;
+  --text: #12121A;
+  --text-secondary: #5C5C6A;
+  --border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* System: use media for default, then override with data-theme */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #F5F5F7;
+    --bg-secondary: #FFFFFF;
+    --accent: #8B5E3C;
+    --accent-hover: #A47149;
+    --text: #12121A;
+    --text-secondary: #5C5C6A;
+    --border: rgba(0, 0, 0, 0.08);
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  transition: background-color var(--transition), color var(--transition);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ==========================================================================
+   Header & Brand
+   ========================================================================== */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: color var(--transition);
+}
+
+.logo-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.brand-text {
+  line-height: 1.2;
+}
+
+.brand-name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+.brand-tagline {
+  margin: 4px 0 0 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Theme dropdown */
+.theme-dropdown-wrap {
+  position: relative;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn-icon:hover {
+  background: var(--bg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.icon-theme {
+  width: 20px;
+  height: 20px;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 140px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 6px;
+  z-index: 100;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+
+.dropdown-menu.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.dropdown-item:hover {
+  background: var(--bg);
+  color: var(--accent);
+}
+
+.dropdown-item.active {
+  background: var(--bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.admin-warning {
+  font-size: 12px;
+  color: var(--error);
+  transition: color var(--transition);
+}
+
+.admin-warning.hidden,
+.btn.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Main layout
+   ========================================================================== */
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto 1fr;
+  grid-template-areas:
+    "connection connection"
+    "stats stats"
+    "options options"
+    "logs logs";
+}
+
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.card-title {
+  margin: 0 0 16px 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.connection-card { grid-area: connection; }
+.stats-card     { grid-area: stats; }
+.options-card   { grid-area: options; }
+.logs-card      { grid-area: logs; }
+
+/* ==========================================================================
+   Forms & inputs
+   ========================================================================== */
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.form-row label {
+  min-width: 56px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.input-select {
+  flex: 1;
+  max-width: 280px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.input-select:hover,
+.input-select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.input-select-sm {
+  max-width: 120px;
+  padding: 8px 12px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 20px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.radio-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.radio-label:hover {
+  color: var(--text);
+}
+
+/* ==========================================================================
+   Connect row & status indicator
+   ========================================================================== */
+
+.connect-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.connect-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* Connect button — Leovpn brand */
+.btn {
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  border: none;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+
+.btn-connect {
+  background: var(--accent);
+  color: #FFFFFF;
+  min-width: 140px;
+}
+
+.btn-connect:hover:not(:disabled) {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 16px rgba(164, 113, 73, 0.35);
+}
+
+.btn-connect:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Connected state: green */
+.btn-connect.connected,
+.btn-disconnect {
+  background: var(--success);
+  color: #FFFFFF;
+}
+
+.btn-connect.connected:hover:not(:disabled),
+.btn-disconnect:hover {
+  background: #43a047;
+  box-shadow: 0 4px 16px rgba(76, 175, 80, 0.35);
+}
+
+.btn-disconnect {
+  min-width: 140px;
+}
+
+.btn-secondary {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  color: var(--accent);
+}
+
+/* Status indicator */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+.status-disconnected .status-dot {
+  background: var(--error);
+  box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.4);
+}
+
+.status-disconnected .status-text {
+  color: var(--error);
+}
+
+.status-connecting .status-dot {
+  background: var(--accent);
+  animation: pulse-brown 1.5s ease-in-out infinite;
+}
+
+.status-connecting .status-text {
+  color: var(--accent);
+}
+
+.status-connected .status-dot {
+  background: var(--success);
+  box-shadow: 0 0 12px 2px rgba(76, 175, 80, 0.5);
+}
+
+.status-connected .status-text {
+  color: var(--success);
+}
+
+.status-error .status-dot {
+  background: var(--error);
+}
+
+.status-error .status-text {
+  color: var(--error);
+}
+
+@keyframes pulse-brown {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(164, 113, 73, 0.4); }
+  50% { opacity: 0.9; box-shadow: 0 0 0 8px rgba(164, 113, 73, 0); }
+}
+
+/* ==========================================================================
+   Stats grid
+   ========================================================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.stat {
+  background: var(--bg);
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.stat-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  transition: color var(--transition);
+}
+
+.stat-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+/* ==========================================================================
+   Options — custom toggles
+   ========================================================================== */
+
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.toggle-label {
+  font-size: 13px;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+.toggle-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.toggle-slider::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.toggle-input:checked + .toggle-slider {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.toggle-input:checked + .toggle-slider::after {
+  transform: translateX(20px);
+  background: #FFFFFF;
+}
+
+.toggle-row:hover .toggle-slider {
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   Logs
+   ========================================================================== */
+
+.logs-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.log-container {
+  height: 200px;
+  overflow-y: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.log-entry {
+  margin-bottom: 2px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.log-entry .time {
+  color: var(--text-secondary);
+  margin-right: 6px;
+}
+
+.log-entry .level {
+  margin-right: 6px;
+  font-weight: 600;
+}
+
+.log-entry .level.ERROR { color: var(--error); }
+.log-entry .level.WARN { color: var(--accent); }
+.log-entry .level.INFO { color: var(--success); }
+.log-entry .level.DEBUG { color: var(--text-secondary); }
